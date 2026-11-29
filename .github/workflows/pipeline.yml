@@ -1,0 +1,63 @@
+name: CI + Release
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: test (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Cache pip downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+            
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -q
+        
+    deploy:
+      name: deploy
+      needs: test
+      if: startsWith(github.ref, 'refs/tags/v')
+      runs-on: ubuntu-latest
+      environment: production
+      steps:
+        - name: Check out repository
+          uses: actions/checkout@v4
+
+        - name: Build release archive
+          run: |
+            VERSION="${GITHUB_REF_NAME#v}"
+            zip -r "pocketmetrics-${VERSION}.zip" pocketmetrics README.md CHANGELOG.md requirements.txt
+
+        - name: Publish GitHub release
+          uses: softprops/action-gh-release@v2
+          with:
+            generate_release_notes: true
+            files: pocketmetrics-*.zip
+  

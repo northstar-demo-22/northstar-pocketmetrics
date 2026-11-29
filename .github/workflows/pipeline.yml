@@ -39,8 +39,8 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
-        
-    deploy:
+
+  deploy:
       name: deploy
       needs: test
       if: startsWith(github.ref, 'refs/tags/v')

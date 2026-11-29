@@ -14,3 +14,6 @@ def test_negative_amount():
 def test_invalid_amount():
     with pytest.raises(ValueError):
         parse_amount("not-an-amount")
+
+def test_parenthesized_refund();
+    assert parse_amount("($1,234.56)") == -1234.56

@@ -13,8 +13,8 @@ def parse_amount(raw: str) -> float:
     Raises ValueError when the input is not a recognised amount.
     """
     stripped = raw.strip()
-    if stripped.startswith("(") and stripped.endswith(")"):
-        return -parse_amount(stripped[1:-1])
+    #if stripped.startswith("(") and stripped.endswith(")"):
+        #return -parse_amount(stripped[1:-1])
     match = CURRENCY_RE.match(raw)
     if not match:
         raise ValueError(f"not a valid amount: {raw!r}")

@@ -21,4 +21,14 @@ python -m pytest -q
 | `-$12.00` | `-12.0` |
 | `not-an-amount` | raises `ValueError` |
 
+## Accepted amount formats
+
+| Input | Result |
+| --- | --- |
+| `$1,234.56` | `1234.56` |
+| `-$12.00` | `-12.0` |
+| `($1,234.56)` | `-1234.56` (refund) |
+| `not-an-amount` | raises `ValueError` |
+
+
 See the Issues tab for planned work.

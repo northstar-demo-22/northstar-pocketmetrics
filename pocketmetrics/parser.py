@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import re
 
+stripped = raw.strip()
+if stripped.startswith("(") and stripped.endswith(")"):
+    return -parse_amount(stripped[1:-1])
 CURRENCY_RE = re.compile(r"^\s*(-?)\s*\$?\s*(\d[\d,]*)(?:\.(\d{1,2}))?\s*$")
 
 

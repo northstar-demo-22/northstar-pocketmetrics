@@ -4,9 +4,6 @@ from __future__ import annotations
 
 import re
 
-stripped = raw.strip()
-if stripped.startswith("(") and stripped.endswith(")"):
-    return -parse_amount(stripped[1:-1])
 CURRENCY_RE = re.compile(r"^\s*(-?)\s*\$?\s*(\d[\d,]*)(?:\.(\d{1,2}))?\s*$")
 
 
@@ -15,6 +12,9 @@ def parse_amount(raw: str) -> float:
 
     Raises ValueError when the input is not a recognised amount.
     """
+    stripped = raw.strip()
+    if stripped.startswith("(") and stripped.endswith(")"):
+      return -parse_amount(stripped[1:-1])
     match = CURRENCY_RE.match(raw)
     if not match:
         raise ValueError(f"not a valid amount: {raw!r}")
